@@ -1,0 +1,85 @@
+NMAP SCAN REPORT
+
+Command Used:
+nmap -sS <ip_range>/24
+
+Host 1: 192.168.81.1
+
+Host is active (latency: 0.0017s)
+
+Open Ports:
+135/tcp - msrpc
+139/tcp - netbios-ssn
+445/tcp - microsoft-ds
+902/tcp - iss-realsecure
+912/tcp - apex-mesh
+1029/tcp - ms-lsa
+
+Other ports: 699 closed, 295 filtered
+
+Host 2: <ip>
+
+Host is active (latency: 0.00025s)
+
+Open Ports:
+53/tcp - domain (DNS)
+
+Other ports: 999 closed
+
+Host 3: <ip>
+
+Host is active (latency: 0.00044s)
+
+All 1000 scanned ports are filtered
+
+Host 4: <ip>
+
+Host is active (latency: 0.000004s)
+
+All 1000 scanned ports are closed
+
+============================================================================================================================================================================================
+PORT ANALYSIS AND RISKS
+
+Port 135 (MS RPC):
+Use: Remote Procedure Call Endpoint Mapper service for client-server communication.
+Risks: May be exploited for remote execution or privilege escalation.
+
+Port 139 (NetBIOS-SSN):
+Use: Legacy Windows LAN protocol for file and printer sharing.
+Risks: Sensitive file exposure, unauthorized access, useful for attackers in network mapping.
+
+Port 445 (SMB / Microsoft-DS):
+Use: Provides file sharing, network browsing, and resource access via SMB protocol.
+Risks: Commonly targeted by malware and ransomware, may allow data theft or remote code execution.
+
+Other Observed Ports:
+
+902 (VMware / ISS RealSecure): Possible VMware management exposure.
+
+912 (Apex-Mesh): Uncommon, requires further analysis.
+
+1029 (MS LSA): Related to authentication, sensitive if exposed.
+
+53 (DNS): Misconfiguration may allow DNS poisoning or amplification attacks.
+
+============================================================================================================================================================================================
+CONCLUSION
+
+The scan revealed multiple hosts with varying port states:
+
+One host with multiple open Windows service ports (high risk).
+
+One host running DNS service.
+
+Two hosts with all ports closed or filtered.
+
+Recommendations:
+
+Disable or restrict unused services.
+
+Patch systems regularly.
+
+Use firewalls to block high-risk ports (135, 139, 445).
+
+Monitor traffic with tools like Wireshark for suspicious activity.
