@@ -1,0 +1,82 @@
+TASK 2 — PHISHING EMAIL ANALYSIS REPORT
+
+Sample: Phishing email sample provided (headers and body examined)
+
+1.SUMMARY
+A suspicious email was analyzed for header authenticity, signature validation, and content-based phishing indicators. SPF checks passed while the sending IP was listed as "Unknown". DKIM results were mixed — some signatures passed, others failed or referenced an unresolved domain. The message contained links pointing to unknown destinations and displayed common social-engineering traits (urgency, account-related scare tactics). Overall: likely phishing — treat as malicious and do not interact with links or attachments.
+
+2.HEADER ANALYSIS
+
+SPF:
+
+Result: PASS (sending server is authorized by the domain’s SPF record)
+
+Note: Sending IP shown as "Unknown" in the analyzer. This normally indicates the receiving tool could not resolve or log the exact sending IP; it does not by itself imply legitimacy problems. The SPF pass means the sending server is listed in the domain’s SPF policy.
+
+DKIM:
+
+Results observed: MIXED — some DKIM signatures passed, others failed; domain field showed "Unknown" for several signatures.
+
+Interpretation: A DKIM PASS means the message content matched the signature for that selector/domain. "Domain Unknown" suggests the DKIM signature points to a domain/selector whose public key could not be resolved via DNS, or the header-checking tool failed to fetch it. DKIM failures indicate tampering or misconfiguration.
+
+Overall header takeaway:
+
+SPF pass increases legitimacy for the claimed domain, but DKIM inconsistency and an unresolved sending IP reduce confidence. Header results are inconclusive alone — correlate with message content and links.
+
+
+3.CONTENT / BEHAVIORAL INDICATORS OBSERVED
+
+Links in the email redirected to unfamiliar/unknown pages when hovered or inspected.
+
+Message used urgency / pressure language (e.g., “Immediate action required”, “Account suspended”) to prompt quick clicks.
+
+Sender address formatting and display name may mimic legitimate entities but underlying domain or reply-to address is suspicious or mismatched.
+
+Possible incomplete or malformed headers (sending IP shown as Unknown).
+
+Presence of shortened or masked URLs and domain mismatch between displayed link text and actual target.
+
+No attachments were analyzed (if present, treat as high risk).
+
+
+4.TECHNICAL RISKS
+
+Credential theft if user clicks link and enters login details on a fake page.
+
+Session/cookie stealing if malicious scripts are hosted on landing pages.
+
+Drive-by malware if the site auto-serves exploits or prompts unsafe downloads.
+
+Data leakage and account takeover if credentials are reused across services.
+
+
+5.RECOMMENDATIONS / MITIGATIONS
+
+Do not click links or download attachments from this email.
+
+Verify the sender by contacting the organization using official channels (not any phone/email in the message).
+
+Inspect full headers using an online header analyzer or email client “view source” to confirm originating IPs and authentication results.
+
+Report the email to your IT/security team or the legitimate service provider.
+
+Block the sender and mark the message as phishing in your email client.
+
+Enable multi-factor authentication (MFA) on all important accounts to limit damage from credential theft.
+
+If any credentials were entered, immediately change passwords (from a trusted device) and notify affected providers.
+
+Educate users about hovering over links, checking domains, and resisting urgent prompts.
+
+
+6.TOOLS / METHODS USED
+
+Email header analyzer (online or built-in client tool) to read SPF/DKIM/Received lines.
+
+Manual inspection: hover over links to reveal true destinations.
+
+Basic content review for social engineering indicators (tone, grammar, urgency).
+
+
+7.CONCLUSION
+Although SPF returned PASS, the combination of DKIM failures/unknown domains and multiple content-based red flags (unknown links, urgency, domain mismatches) strongly suggests this is a phishing attempt. Treat the message as malicious and follow the recommended incident response steps.
